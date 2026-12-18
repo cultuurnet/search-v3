@@ -21,6 +21,11 @@ final class BookingAvailability
      */
     private ?int $remainingCapacity = null;
 
+    /**
+     * Only present on sub events.
+     */
+    private ?string $waitingListUrl = null;
+
     public function getType(): ?Availability
     {
         return $this->type;
@@ -46,8 +51,17 @@ final class BookingAvailability
         return $this->remainingCapacity;
     }
 
-    public function setRemainingCapacity(?int $remainingCapacity): void
+    public function setRemainingCapacity(?int $remainingCapacity): void {
+      $this->remainingCapacity = $remainingCapacity;
+    }
+
+    public function getWaitingListUrl(): ?string
     {
-        $this->remainingCapacity = $remainingCapacity;
+        return $this->waitingListUrl;
+    }
+
+    public function setWaitingListUrl(?string $waitingListUrl): void
+    {
+        $this->waitingListUrl = $waitingListUrl;
     }
 }
